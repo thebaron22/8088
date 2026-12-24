@@ -1,0 +1,23 @@
+{
+    "Auto_generated": "This file is auto-generated. Any extra tags or formatting will be lost",
+    "target_sets": [
+        {
+            "cmake_config": "",
+            "directory": "/home/mick/Projects/8088/sysrom/.",
+            "loaded_via_cmake": false,
+            "name": "sysrom",
+            "targets": [
+                {
+                    "build_cmd": "make",
+                    "name": "Build",
+                    "run_cmd": ""
+                },
+                {
+                    "build_cmd": "make clean",
+                    "name": "Clean",
+                    "run_cmd": ""
+                }
+            ]
+        }
+    ]
+}

@@ -1,4 +1,3 @@
-.code16
 .intel_syntax noprefix
 
 .section .text.boot, "ax"

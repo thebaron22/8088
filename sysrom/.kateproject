@@ -1,0 +1,16 @@
+{
+  "name": "sysrom",
+  "files": [
+    {
+      "directory": "."
+    }
+  ],
+  "build": {
+    "directory": ".",
+    "default_target": "Build",
+    "targets": [
+      { "name": "Build", "build_cmd": "make" },
+      { "name": "Clean", "build_cmd": "make clean" }
+    ]
+  }
+}

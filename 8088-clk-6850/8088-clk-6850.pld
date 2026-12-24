@@ -1,0 +1,53 @@
+Name     ACIA_STD_CLK ;
+PartNo   00 ;
+Date     07/12/2026 ;
+Revision 00 ;
+Designer None ;
+Company  None ;
+Assembly None ;
+Location None ;
+Device   g16v8 ;
+
+/* ===================================================================== */
+/* Physical Input and Output Pin Map Assignments                         */
+/* ===================================================================== */
+PIN 1  = MASTER_CLK;   /* 4.9152 MHz Crystal Input */
+PIN 2  = RD;           /* CPU /RD Line (Active-Low) */
+PIN 3  = WR;           /* CPU /WR Line (Active-Low) */
+PIN 4  = IO;           /* CPU IO/M Line */
+PIN 5  = A19;          /* CPU Address Line A19 */
+
+/* Logic output pins                              */
+PIN 12 = E;            /* 6850 Active-High Clock Output */
+PIN 13 = !FLASH_CS;    /* Active-Low Flash Memory Chip Select */
+PIN 14 = !RAM_CS;      /* Active-Low RAM   Memory Chip Select */
+/* Clock pins */
+PIN 19 = CLK_153600;   /* Registered Output: Divisor N=2  (2.45760 MHz) */
+PIN 18 = CLK_76800;    /* Registered Output: Divisor N=4  (1.22880 MHz) */
+PIN 17 = CLK_38400;    /* Registered Output: Divisor N=8  (614.400 kHz) */
+PIN 16 = CLK_19200;    /* Registered Output: Divisor N=16 (307.200 kHz) */
+PIN 15 = CLK_9600;     /* Registered Output: Divisor N=32 (153.600 kHz) */
+
+/* ===================================================================== */
+/* Power of 2 Baud Rate Logic                                            */
+/* ===================================================================== */
+
+/* Divide each pin by 2 */
+CLK_153600.d = !CLK_153600;
+CLK_76800.d = CLK_76800 $ CLK_153600;
+CLK_38400.d = CLK_38400 $ (CLK_76800 & CLK_153600);
+CLK_19200.d = CLK_19200 $ (CLK_38400 & CLK_76800 & CLK_153600);
+CLK_9600.d = CLK_9600 $ (CLK_19200 & CLK_38400 & CLK_76800 & CLK_153600);
+
+/* ===================================================================== */
+/* Combinational Logic Equations                                         */
+/* ===================================================================== */
+
+/* Flash Memory Chip Select: A19 and /M */
+FLASH_CS = A19 & !IO;
+
+/* RAM Memory Chip Select: Not A19 and /M */
+RAM_CS = !A19 & !IO;
+
+/* Clock for 6850. Read or write low and IO */
+E = (RD $ WR) & IO;

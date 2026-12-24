@@ -1,0 +1,15 @@
+{
+  "name": "8088-clk-6850",
+  "files": [
+    {
+      "directory": "."
+    }
+  ],
+  "build": {
+    "directory": ".",
+    "default_target": "Build",
+    "targets": [
+      { "name": "Build", "build_cmd": "cupl 8088-clk-6850.pld" }
+    ]
+  }
+}

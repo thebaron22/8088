@@ -1,0 +1,204 @@
+
+*******************************************************************************
+                                 ACIA_STD_CLK
+*******************************************************************************
+
+CUPL(WM)        5.0a Serial# MW-10400000
+Device          g16v8ms  Library DLIB-h-40-11
+Created         Fri Dec 25 08:58:21 2026
+Name            ACIA_STD_CLK 
+Partno          00 
+Revision        00 
+Date            07/12/2026 
+Designer        None 
+Company         None 
+Assembly        None 
+Location        None 
+
+===============================================================================
+                            Expanded Product Terms
+===============================================================================
+
+CLK_9600.d  =>
+    CLK_9600 & !CLK_19200
+  # CLK_9600 & !CLK_38400
+  # CLK_9600 & !CLK_76800
+  # CLK_9600 & !CLK_153600
+  # !CLK_9600 & CLK_19200 & CLK_38400 & CLK_76800 & CLK_153600
+
+CLK_19200.d  =>
+    CLK_19200 & !CLK_38400
+  # CLK_19200 & !CLK_76800
+  # CLK_19200 & !CLK_153600
+  # !CLK_19200 & CLK_38400 & CLK_76800 & CLK_153600
+
+CLK_38400.d  =>
+    CLK_38400 & !CLK_76800
+  # CLK_38400 & !CLK_153600
+  # !CLK_38400 & CLK_76800 & CLK_153600
+
+CLK_76800.d  =>
+    CLK_76800 & !CLK_153600
+  # !CLK_76800 & CLK_153600
+
+CLK_153600.d  =>
+    !CLK_153600
+
+E =>
+    IO & !RD & WR
+  # IO & RD & !WR
+
+FLASH_CS =>
+    A19 & !IO
+
+RAM_CS =>
+    !A19 & !IO
+
+E.oe  =>
+    1 
+
+FLASH_CS.oe  =>
+    1 
+
+RAM_CS.oe  =>
+    1 
+
+
+===============================================================================
+                                 Symbol Table
+===============================================================================
+
+Pin Variable                                    Pterms   Max     Min    
+Pol   Name              Ext     Pin     Type     Used   Pterms  Level   
+--- --------            ---     ---     ----    ------  ------  -----   
+
+    A19                         5        V        -       -       -     
+    CLK_9600                    15       V        -       -       -     
+    CLK_9600            d       15       X        5       8       1     
+    CLK_19200                   16       V        -       -       -     
+    CLK_19200           d       16       X        4       8       1     
+    CLK_38400                   17       V        -       -       -     
+    CLK_38400           d       17       X        3       8       1     
+    CLK_76800                   18       V        -       -       -     
+    CLK_76800           d       18       X        2       8       1     
+    CLK_153600                  19       V        -       -       -     
+    CLK_153600          d       19       X        1       8       1     
+    E                           12       V        2       7       1     
+ !  FLASH_CS                    13       V        1       7       1     
+    IO                          4        V        -       -       -     
+    MASTER_CLK                  1        V        -       -       -     
+ !  RAM_CS                      14       V        1       7       1     
+    RD                          2        V        -       -       -     
+    WR                          3        V        -       -       -     
+    E                   oe      12       D        1       1       0     
+    FLASH_CS            oe      13       D        1       1       0     
+    RAM_CS              oe      14       D        1       1       0     
+
+
+LEGEND    D : default variable         F : field      G : group
+          I : intermediate variable    N : node       M : extended node
+          U : undefined                V : variable   X : extended variable
+          T : function
+
+
+===============================================================================
+                                   Fuse Plot
+===============================================================================
+
+Syn   02192 x Ac0   02193 - 
+
+Pin #19  02048  Pol -  02120  Ac1 x 
+ 00000 ---x---------------------------- 
+ 00032 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00064 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00096 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00128 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00160 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00192 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00224 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #18  02049  Pol -  02121  Ac1 x 
+ 00256 ---x--x------------------------- 
+ 00288 --x----x------------------------ 
+ 00320 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00352 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00384 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00416 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00448 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00480 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #17  02050  Pol -  02122  Ac1 x 
+ 00512 -------x--x--------------------- 
+ 00544 ---x------x--------------------- 
+ 00576 --x---x----x-------------------- 
+ 00608 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00640 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00672 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00704 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00736 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #16  02051  Pol -  02123  Ac1 x 
+ 00768 -----------x--x----------------- 
+ 00800 -------x------x----------------- 
+ 00832 ---x----------x----------------- 
+ 00864 --x---x---x----x---------------- 
+ 00896 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00928 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00960 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 00992 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #15  02052  Pol -  02124  Ac1 x 
+ 01024 ---------------x--x------------- 
+ 01056 -----------x------x------------- 
+ 01088 -------x----------x------------- 
+ 01120 ---x--------------x------------- 
+ 01152 --x---x---x---x----x------------ 
+ 01184 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01216 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01248 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #14  02053  Pol x  02125  Ac1 - 
+ 01280 -------------------------------- 
+ 01312 ---------x---x------------------ 
+ 01344 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01376 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01408 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01440 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01472 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01504 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #13  02054  Pol x  02126  Ac1 - 
+ 01536 -------------------------------- 
+ 01568 ---------x--x------------------- 
+ 01600 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01632 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01664 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01696 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01728 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01760 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+Pin #12  02055  Pol -  02127  Ac1 - 
+ 01792 -------------------------------- 
+ 01824 -x--x---x----------------------- 
+ 01856 x----x--x----------------------- 
+ 01888 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01920 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01952 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 01984 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+ 02016 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+
+
+LEGEND    X : fuse not blown 
+          - : fuse blown 
+
+===============================================================================
+                                 Chip Diagram
+===============================================================================
+
+                               ______________
+                              | ACIA_STD_CLK |
+               MASTER_CLK x---|1           20|---x Vcc                      
+                       RD x---|2           19|---x CLK_153600               
+                       WR x---|3           18|---x CLK_76800                
+                       IO x---|4           17|---x CLK_38400                
+                      A19 x---|5           16|---x CLK_19200                
+                          x---|6           15|---x CLK_9600                 
+                          x---|7           14|---x !RAM_CS                  
+                          x---|8           13|---x !FLASH_CS                
+                          x---|9           12|---x E                        
+                      GND x---|10          11|---x                          
+                              |______________|
+
