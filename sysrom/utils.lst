@@ -1,0 +1,100 @@
+GAS LISTING utils.s 			page 1
+
+
+   1              	.intel_syntax noprefix
+   2              	
+   3              	.include "def.inc"
+   1              	.equ S0RS, 0b10000000
+   2              	.equ S0DA, 0b10000001
+   4              	
+   5              	.section .text
+   6              	.global  delus
+   7              	.global  outstr
+   8              	
+   9              	/*
+  10              	Function calling convention.
+  11              	Stack layout after pushing BP:
+  12              	[bp]   = old BP
+  13              	[bp+2] = 16-bit Return Address
+  14              	[bp+4] = First parameter
+  15              	[bp+6] = Second parameter
+  16              	*/
+  17              	
+  18              	outstr:
+  19 0000 6655     		push bp
+  20 0002 6689E5   		mov  bp, sp
+  21 0005 67668B76 		mov  si, [bp+4]
+  21      04
+  22              	
+  23              	tmloop:
+  24 000a 2E67F604 		test byte ptr cs:[si], 0xff		# Test for \0 terminated string
+  24      FF
+  25 000f 740D     		jz   tmend
+  26              	
+  27              	txrdy:
+  28 0011 E480     		in  al, OFFSET S0RS
+  29 0013 2402     		and al, 0b00000010
+  30 0015 74FA     		jz  txrdy
+  31              	
+  32 0017 2E67AC   		lodsb cs:[si]
+  33 001a E681     		out   OFFSET S0DA, al
+  34 001c EBEC     		jmp   tmloop
+  35              	
+  36              	tmend:
+  37 001e 665D     		pop bp
+  38 0020 C3       		ret
+  39              	/*
+  40              		Delay loop(Timings below)
+  41              	*/
+  42              	
+  43              	delus:
+  44 0021 6655     		push bp
+  45 0023 6689E5   		mov  bp, sp
+  46 0026 67668B4E 		mov  cx, [bp+4]
+  46      04
+  47              	
+  48              	dloop:
+  49 002b 90       		nop
+  50 002c E2FD     		loop dloop
+  51              	
+  52 002e 665D     		pop bp
+GAS LISTING utils.s 			page 2
+
+
+  53 0030 C3       		ret
+  54              	
+  55              	/*
+  56              	delus timing
+  57              	
+  58              	Overhead: 					18.65 us
+  59              	Each additional iteration:	 4.61 us
+  60              	
+  61              	Iterations (N)	Total Cycles	Total Execution Time
+  62              	1				89				18.65 us
+  63              	2				111				23.26 us
+  64              	10				287				60.13 us
+  65              	100				2,267			475.00 us
+  66              	1,000			22,067			4.63 ms
+  67              	10,000			220,067			46.12 ms
+  68              	21,689			477,225			100.00 ms
+  69              	43,381			954,449			200.00 ms
+  70              	65,073			1,431,673		300.00 ms
+  71              	86,765			1,908,897		400.00 ms
+  72              	108,457			2,386,121		500.00 ms
+  73              	216,916			4,772,219		1,000.00 ms
+  74              	
+  75              	*/
+GAS LISTING utils.s 			page 3
+
+
+DEFINED SYMBOLS
+             def.inc:1      *ABS*:0000000000000080 S0RS
+             def.inc:2      *ABS*:0000000000000081 S0DA
+             utils.s:43     .text:0000000000000021 delus
+             utils.s:18     .text:0000000000000000 outstr
+             utils.s:23     .text:000000000000000a tmloop
+             utils.s:36     .text:000000000000001e tmend
+             utils.s:27     .text:0000000000000011 txrdy
+             utils.s:48     .text:000000000000002b dloop
+
+NO UNDEFINED SYMBOLS

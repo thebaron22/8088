@@ -1,1 +1,6 @@
+*.o
 logs
+bak
+sysrom/sysrom.bin
+sysrom/sysrom.hex
+sysrom/sysrom.map

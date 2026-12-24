@@ -1,0 +1,177 @@
+
+sysrom.elf:     file format elf32-i386
+
+SYMBOL TABLE:
+00000000 l    df *ABS*	00000000 crt0.o
+0000000b l       .text	00000000 .clear_segment
+00000030 l       .text	00000000 .loaddata
+00000045 l       .text	00000000 .loadbss
+0000005a l       .text	00000000 .call_main
+0000005f l       .text	00000000 .halt
+00000000 l    df *ABS*	00000000 utils.o
+00000080 l       *ABS*	00000000 S0RS
+00000081 l       *ABS*	00000000 S0DA
+0000009f l       .text	00000000 tmloop
+000000b3 l       .text	00000000 tmend
+000000a6 l       .text	00000000 txrdy
+000000c0 l       .text	00000000 dloop
+000000e7 g       .text	00000000 _etext
+00000500 g       .text	00000000 _sbss
+00000095 g       .text	00000000 outstr
+00000500 g       .text	00000000 _sdata
+000000b6 g       .text	00000000 delus
+00000500 g       .text	00000000 _ebss
+00000000 g       .text	00000000 _start
+000000c6 g     O .text	00000021 tstmsg
+00000062 g     F .text	00000033 main
+00000500 g       .text	00000000 _edata
+
+
+Contents of section .text:
+ 0000 fafc6631 c08ec066 bb080066 31ff66b9  ..f1...f...f1.f.
+ 0010 008066f3 ab668cc2 6681c200 108ec266  ..f..f..f......f
+ 0020 4b75e866 31c08ec0 8ed88ed0 66bc007c  Ku.f1.......f..|
+ 0030 66bee700 66bf0005 66b90005 6629f974  f...f...f...f).t
+ 0040 042e67f3 a466be00 0566bf00 0566b900  ..g..f...f...f..
+ 0050 056629f9 74042e67 f3a4e803 000000f4  .f).t..g........
+ 0060 ebfd56b0 03e680be 010056e8 4800b015  ..V.......V.H...
+ 0070 e68056e8 400083c4 04b8c600 50e81500  ..V.@.......P...
+ 0080 83c402be 3200b8ff ff50e829 0083c402  ....2....P.)....
+ 0090 4e75f3eb e4665566 89e56766 8b76042e  Nu...fUf..gf.v..
+ 00a0 67f604ff 740de480 240274fa 2e67ace6  g...t...$.t..g..
+ 00b0 81ebec66 5dc36655 6689e567 668b4e04  ...f].fUf..gf.N.
+ 00c0 90e2fd66 5dc3416c 6c20796f 75722062  ...f].All your b
+ 00d0 61736520 61726520 62656c6f 6e672074  ase are belong t
+ 00e0 6f207573 210a00                      o us!..         
+Contents of section .reset:
+ fff0 ea000000 f0ffffff ffffffff ffffffff  ................
+Contents of section .comment:
+ 0000 4743433a 2028474e 55292036 2e332e30  GCC: (GNU) 6.3.0
+ 0010 00                                   .               
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	fa                   	cli
+   1:	fc                   	cld
+   2:	66 31 c0             	xor    eax,eax
+   5:	8e c0                	mov    es,ax
+   7:	66                   	data32
+   8:	bb 08 00             	mov    bx,0x8
+
+0000000b <.clear_segment>:
+   b:	66 31 ff             	xor    edi,edi
+   e:	66 b9 00 80 66 f3    	mov    ecx,0xf3668000
+  14:	ab                   	stos   WORD PTR es:[di],ax
+  15:	66 8c c2             	mov    edx,es
+  18:	66 81 c2 00 10 8e c2 	add    edx,0xc28e1000
+  1f:	66 4b                	dec    ebx
+  21:	75 e8                	jne    b <.clear_segment>
+  23:	66 31 c0             	xor    eax,eax
+  26:	8e c0                	mov    es,ax
+  28:	8e d8                	mov    ds,ax
+  2a:	8e d0                	mov    ss,ax
+  2c:	66                   	data32
+  2d:	bc 00 7c             	mov    sp,0x7c00
+
+00000030 <.loaddata>:
+  30:	66 be e7 00 66 bf    	mov    esi,0xbf6600e7
+  36:	00 05                	add    BYTE PTR [di],al
+  38:	66 b9 00 05 66 29    	mov    ecx,0x29660500
+  3e:	f9                   	stc
+  3f:	74 04                	je     45 <.loadbss>
+  41:	2e 67 f3 a4          	rep movs BYTE PTR es:[edi],BYTE PTR cs:[esi]
+
+00000045 <.loadbss>:
+  45:	66 be 00 05 66 bf    	mov    esi,0xbf660500
+  4b:	00 05                	add    BYTE PTR [di],al
+  4d:	66 b9 00 05 66 29    	mov    ecx,0x29660500
+  53:	f9                   	stc
+  54:	74 04                	je     5a <.call_main>
+  56:	2e 67 f3 a4          	rep movs BYTE PTR es:[edi],BYTE PTR cs:[esi]
+
+0000005a <.call_main>:
+  5a:	e8 03 00             	call   60 <.halt+0x1>
+	...
+
+0000005f <.halt>:
+  5f:	f4                   	hlt
+  60:	eb fd                	jmp    5f <.halt>
+
+00000062 <main>:
+  62:	56                   	push   si
+  63:	b0 03                	mov    al,0x3
+  65:	e6 80                	out    0x80,al
+  67:	be 01 00             	mov    si,0x1
+  6a:	56                   	push   si
+  6b:	e8 48 00             	call   b6 <delus>
+  6e:	b0 15                	mov    al,0x15
+  70:	e6 80                	out    0x80,al
+  72:	56                   	push   si
+  73:	e8 40 00             	call   b6 <delus>
+  76:	83 c4 04             	add    sp,0x4
+  79:	b8 c6 00             	mov    ax,0xc6
+  7c:	50                   	push   ax
+  7d:	e8 15 00             	call   95 <outstr>
+  80:	83 c4 02             	add    sp,0x2
+  83:	be 32 00             	mov    si,0x32
+  86:	b8 ff ff             	mov    ax,0xffff
+  89:	50                   	push   ax
+  8a:	e8 29 00             	call   b6 <delus>
+  8d:	83 c4 02             	add    sp,0x2
+  90:	4e                   	dec    si
+  91:	75 f3                	jne    86 <S0DA+0x5>
+  93:	eb e4                	jmp    79 <main+0x17>
+
+00000095 <outstr>:
+  95:	66 55                	push   ebp
+  97:	66 89 e5             	mov    ebp,esp
+  9a:	67 66 8b 76 04       	mov    esi,DWORD PTR [esi+0x4]
+
+0000009f <tmloop>:
+  9f:	2e 67 f6 04 ff 74    	test   BYTE PTR cs:[edi+edi*8],0x74
+  a5:	0d                   	.byte 0xd
+
+000000a6 <txrdy>:
+  a6:	e4 80                	in     al,0x80
+  a8:	24 02                	and    al,0x2
+  aa:	74 fa                	je     a6 <txrdy>
+  ac:	2e 67 ac             	lods   al,BYTE PTR cs:[esi]
+  af:	e6 81                	out    0x81,al
+  b1:	eb ec                	jmp    9f <tmloop>
+
+000000b3 <tmend>:
+  b3:	66 5d                	pop    ebp
+  b5:	c3                   	ret
+
+000000b6 <delus>:
+  b6:	66 55                	push   ebp
+  b8:	66 89 e5             	mov    ebp,esp
+  bb:	67 66 8b 4e 04       	mov    ecx,DWORD PTR [esi+0x4]
+
+000000c0 <dloop>:
+  c0:	90                   	nop
+  c1:	e2 fd                	loop   c0 <dloop>
+  c3:	66 5d                	pop    ebp
+  c5:	c3                   	ret
+
+000000c6 <tstmsg>:
+  c6:	41 6c 6c 20 79 6f 75 72 20 62 61 73 65 20 61 72     All your base ar
+  d6:	65 20 62 65 6c 6f 6e 67 20 74 6f 20 75 73 21 0a     e belong to us!.
+	...
+
+Disassembly of section .reset:
+
+0000fff0 <.reset>:
+    fff0:	ea 00 00 00 f0       	jmp    0xf000:0x0
+    fff5:	ff                   	(bad)
+    fff6:	ff                   	(bad)
+    fff7:	ff                   	(bad)
+    fff8:	ff                   	(bad)
+    fff9:	ff                   	(bad)
+    fffa:	ff                   	(bad)
+    fffb:	ff                   	(bad)
+    fffc:	ff                   	(bad)
+    fffd:	ff                   	(bad)
+    fffe:	ff                   	(bad)
+    ffff:	ff                   	.byte 0xff
