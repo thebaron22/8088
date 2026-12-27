@@ -1,0 +1,54 @@
+Name     8088-clk-res-4020 ;
+PartNo   None ;
+Date     None ;
+Revision None ;
+Designer None ;
+Company  None ;
+Assembly None ;
+Location None ;
+Device   g22v10 ;
+
+/**  Inputs  **/
+PIN 1  = CLK ;          /* 14.31818 MHz Crystal Oscillator */
+PIN 2  = !RES_BTN ;     /* Active-LOW Manual Reset / Power-On RC (pull-up to +5V) */
+PIN 3  = Q13_IN ;       /* Feedback from CD4020 Q13 (Pin 3, goes HIGH after 13.73 ms) */
+
+/**  Outputs  **/
+PIN 14 = CPU_CLK ;      /* 4.7727 MHz 8088 CLK (Pin 19, 33.3% duty cycle) */
+PIN 15 = CLK_S1 ;       /* Internal Divide-by-3 State Bit 1 */
+PIN 16 = PCLK ;         /* 2.3864 MHz Peripheral Clock (/6, 50% duty) */
+PIN 17 = Q1 ;           /* 1.1932 MHz PIT Clock (/12, 50% duty) */
+PIN 18 = Q2 ;           /* 596.59 kHz Intermediate Divider (/24, 50% duty) */
+PIN 19 = PIT_PRE ;      /* 298.30 kHz Clock to CD4020 CP (/48, 50% duty) */
+PIN 20 = !RESET ;       /* Active-HIGH Reset to 8088 Pin 21 */
+PIN 21 = CD_MR ;        /* Active-HIGH Master Reset to CD4020 Pin 11 (MR) */
+
+/**  Global Macrocell Controls  **/
+CPU_CLK.ar = 'b'0 ;     CPU_CLK.sp = 'b'0 ;
+CLK_S1.ar  = 'b'0 ;     CLK_S1.sp  = 'b'0 ;
+PCLK.ar    = 'b'0 ;     PCLK.sp    = 'b'0 ;
+Q1.ar      = 'b'0 ;     Q1.sp      = 'b'0 ;
+Q2.ar      = 'b'0 ;     Q2.sp      = 'b'0 ;
+PIT_PRE.ar = 'b'0 ;     PIT_PRE.sp = 'b'0 ;
+RESET.ar   = 'b'0 ;     RESET.sp   = 'b'0 ;
+
+/**  Logic Equations  **/
+
+/* 1. Divide-by-3 Clock Generator (14.31818 MHz -> 4.7727 MHz, 33.3% duty cycle) */
+/* State sequence (CLK_S1, CPU_CLK): 00 -> 10 -> 01 -> 00 (11 recovers to 00) */
+CPU_CLK.d = CLK_S1 & !CPU_CLK ;
+CLK_S1.d  = !CLK_S1 & !CPU_CLK ;
+
+/* 2. Synchronous /16 Counter (Enabled on CPU_CLK HIGH, changes on falling edge of CPU_CLK) */
+PCLK.d    = PCLK $ CPU_CLK ;
+Q1.d      = Q1 $ (CPU_CLK & PCLK) ;
+Q2.d      = Q2 $ (CPU_CLK & PCLK & Q1) ;
+PIT_PRE.d = PIT_PRE $ (CPU_CLK & PCLK & Q1 & Q2) ;
+
+/* 3. CD4020 Master Reset (Active-HIGH only while button/RC holds Pin 2 LOW) */
+CD_MR     = RES_BTN ;
+
+/* 4. 8088 Synchronized Active-HIGH RESET (Pin 20) */
+/* Internal RESET=0 -> Pin 20 HIGH (Reset asserted) */
+/* Internal RESET=1 -> Pin 20 LOW  (CPU running)   */
+RESET.d   = !RES_BTN & (RESET # (Q13_IN & CPU_CLK)) ;

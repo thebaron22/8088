@@ -1,4 +1,5 @@
 .intel_syntax noprefix
+.code16
 
 .section .text.boot, "ax"
 .global  _start
@@ -9,7 +10,7 @@ _start:
 
 	xor ax, ax // Set ES to beginning of memory
 	mov es, ax
-	mov bx, 8  // 8 segments * 64 KB = 512 KB
+	mov bx, 1  // 8 segments * 64 KB = 512 KB
 
 .clear_segment:
 	xor di, di

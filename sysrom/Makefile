@@ -1,6 +1,6 @@
 # Files
 C   = main.c
-S   = crt0.s utils.s
+S   = crt0.s serial.s strings.s menu.s
 OBJ = $(C:.c=.o) $(S:.s=.o)
 LST = $(S:.s=.lst) sysrom.lst
 SYS = sysrom.bin sysrom.elf sysrom.hex sysrom.map
@@ -27,14 +27,14 @@ sysrom.lst: sysrom.elf
 sysrom.elf: $(OBJ)
 	ia16-elf-ld $(LDFLAGS) -o sysrom.elf $(OBJ)
 
-%.o: %.c def.h
+%.o: %.c defs.h Makefile
 	ia16-elf-gcc $(CFLAGS) -c $< -o $@
 
-%.o: %.s def.inc
+%.o: %.s defs.inc
 	ia16-elf-as $(ASFLAGS) -al=$*.lst $< -o $@
 
-def.inc: def.h
-	perl -ne 'print ".equ $$1, $$2\n" if /^#define\s+(\w+)\s+(0x[0-9A-Fa-f]+|0b[01]+|\d+)/' def.h > def.inc
+defs.inc: defs.h
+	perl -ne 'print ".equ $$1, $$2\n" if /^#define\s+(\w+)\s+(0x[0-9A-Fa-f]+|0b[01]+|\d+)/' defs.h > defs.inc
 
 clean:
-	rm -f $(OBJ) $(LST) $(SYS)
+	rm -f $(OBJ) $(LST) $(SYS) defs.inc

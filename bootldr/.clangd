@@ -1,0 +1,10 @@
+CompileFlags:
+  Add:
+    - -ffreestanding
+    - -nostdinc
+    - -isystem
+    - /usr/lib/ia16-elf/gcc/ia16-elf/6.3.0/include
+    - -Wno-unknown-attributes
+Diagnostics:
+  Suppress:
+    - unknown-attributes
